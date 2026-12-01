@@ -14,28 +14,13 @@
 [![Stars](https://img.shields.io/github/stars/OMSociety/AstrBotAdapter_NeoForge)](https://github.com/OMSociety/AstrBotAdapter_NeoForge/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/AstrBotAdapter_NeoForge)](https://github.com/OMSociety/AstrBotAdapter_NeoForge/issues)
 
-[核心特性](#核心特性) • [功能概览](#功能概览) • [快速开始](#快速开始) • [群友绑定与白名单](#群友绑定与白名单) • [游戏内指令](#游戏内指令) • [配置项说明](#配置项说明) • [架构](#架构) • [更新日志](#更新日志)
+[功能概览](#功能概览) • [快速开始](#快速开始) • [群友绑定与白名单](#群友绑定与白名单) • [游戏内指令](#游戏内指令) • [配置项说明](#配置项说明) • [架构](#架构) • [更新日志](#更新日志)
 
 </div>
 
-> 本项目由 AI 编写 · 移植自 [AstrBotAdapter](https://github.com/Railgun19457/AstrBotAdapter)（原作者 [railgun19457](https://github.com/Railgun19457)）
+> 移植自 [AstrBotAdapter](https://github.com/Railgun19457/AstrBotAdapter)（原作者 [railgun19457](https://github.com/Railgun19457)）
 >
-> 本仓库源自 [AstrBotAdapter_Forge](https://github.com/OMSociety/AstrBotAdapter_Forge)（Forge 1.20.1），现为 **NeoForge 26.2** 版本；两者共用同一套平台无关代码，本版本新增「群友绑定 QQ ↔ 游戏 ID → 自动进白名单」。
-
----
-
-## 核心特性
-
-| 特性 | 说明 |
-|------|------|
-| **消息互通** | 游戏内聊天 ↔ AstrBot 双向转发，支持发送者信息展示与自定义显示格式 |
-| **服务器状态监控** | 在线人数 / 内存 / 运行时间 / **TPS / MSPT** —— 原生自统计，**无需前置 mod** |
-| **远程指令执行** | REST / WebSocket 远程执行服务器指令，黑白名单 + `*` 通配符过滤 |
-| **游戏内 AI 聊天** | `@` 群聊 / `#` 私聊前缀触发，思考中提示，回复格式可自定义 |
-| **玩家事件通知** | 玩家加入 / 离开服务器实时推送到 AstrBot |
-| **群友绑定白名单** | 群友自助绑定 QQ 与游戏 ID，自动写入白名单；**兼容 Geyser + Floodgate 基岩版玩家** |
-| **游戏内指令** | `/astrbot` 管理指令：状态查看 / 配置热重载 / token 管理 / 连接数查询 |
-| **配置热重载** | `/astrbot reload` 即时生效，**含端口等网络配置**（自动重启通信服务） |
+> 本仓库为 **NeoForge 26.2** 版本，与 [AstrBotAdapter_Forge](https://github.com/OMSociety/AstrBotAdapter_Forge)（Forge 1.20.1）共用同一套平台无关代码；在此基础上提供「群友绑定 QQ ↔ 游戏 ID → 自动进白名单」。
 
 ---
 
@@ -56,7 +41,7 @@
 > Forge / NeoForge 没有 Bukkit 的 `/tps`、`/ping` 命令，本模组通过事件总线自行统计 tick 间隔，**不需要前置 mod**。
 
 ### 远程指令执行
-通过 REST API 远程执行服务器指令，支持黑白名单过滤：
+通过 REST API 与 WebSocket 远程执行服务器指令，支持黑白名单过滤：
 - **过滤模式** — `NONE` / `BLACKLIST` / `WHITELIST`
 - **通配符匹配** — 指令列表支持 `*` 通配符
 
@@ -69,6 +54,9 @@
 ### 玩家事件通知
 - 玩家加入服务器时通知
 - 玩家离开服务器时通知
+
+### 游戏内指令
+详见 [游戏内指令](#游戏内指令) 章节，支持状态查看、配置热重载、token 管理与连接数查询。
 
 ### 群友绑定与白名单
 群友在聊天群里自助绑定，无需管理员手动加白名单。详见 [群友绑定与白名单](#群友绑定与白名单)。
@@ -85,9 +73,7 @@
 
 > 仅服务端安装，客户端无需安装（`displayTest = IGNORE_ALL_VERSION`）。
 
-> [!NOTE]
-> 本仓库只做 **NeoForge 26.2**。Forge 1.20.1 版本在 [AstrBotAdapter_Forge](https://github.com/OMSociety/AstrBotAdapter_Forge)。
-> 两者共用同一套协议与配置格式，MaiBot 插件对两者都兼容。
+> **提示**：本仓库提供 **NeoForge 26.2** 版本；Forge 1.20.1 见 [AstrBotAdapter_Forge](https://github.com/OMSociety/AstrBotAdapter_Forge)。两者协议与配置格式一致，MaiBot 插件对两者都兼容。
 
 ### 第一步：下载 mod
 
@@ -97,7 +83,7 @@
 1. 将 jar 放入服务端 `mods/` 目录
 2. 启动服务器，首次启动自动生成配置 `config/astrbotadapter/config.yml`
 
-> 从 Forge 1.20.1 版本迁移过来时，配置文件键名与格式一致，`config/astrbotadapter/config.yml` 可直接复用。
+> 两个版本的配置格式一致：`config/astrbotadapter/config.yml` 的键名与结构在 Forge 1.20.1 与 NeoForge 26.2 之间可直接沿用。
 
 ### 第三步：连接 MaiBot
 
@@ -275,13 +261,13 @@ Floodgate 的 `use-prefix` 默认为开，基岩版玩家在服务端看到的�
 | `binding.geyser.usePrefix` | `true` | boolean | 玩家离线时是否按前缀补齐名字 |
 | `binding.storageFile` | `bindings.json` | string | 绑定数据文件名（位于模组数据目录） |
 
-### 兼容保留设置
+### 未生效设置
 | 配置项 | 默认值 | 类型 | 说明 |
 |--------|--------|------|------|
-| `updateCheck.enabled` | `true` | boolean | 兼容保留项，本版本不生效 |
-| `updateCheck.notifyOps` | `true` | boolean | 兼容保留项，本版本不生效 |
-| `proxyMode.enabled` | `false` | boolean | 兼容保留项，本版本不支持代理模式，请保持 `false` |
-| `proxyMode.secret` | `""` | string | 兼容保留项，本版本不使用 |
+| `updateCheck.enabled` | `true` | boolean | 保留键，本版本不读取 |
+| `updateCheck.notifyOps` | `true` | boolean | 保留键，本版本不读取 |
+| `proxyMode.enabled` | `false` | boolean | 保留键，本版本不提供代理模式，请保持 `false` |
+| `proxyMode.secret` | `""` | string | 保留键，本版本不读取 |
 
 ### 快速配置模板
 
@@ -383,7 +369,7 @@ src/       NeoForge 26.2 专属层：平台适配器 + 事件监听 + neoforge.m
 ### 能力协商（features）
 `GET /api/v1/health`、`CONNECTION_ACK` 与能力敏感响应会暴露 `protocolVersion` 与 `features[]`，
 客户端**据此判断能力，而不是判断模组版本号**。绑定功能对应能力位 **`binding.v1`**：
-不含该能力位的旧版模组上，插件会自动提示升级并停用绑定指令，其余功能不受影响。
+缺少该能力位的服务端，插件会提示升级并停用绑定指令，其余功能不受影响。
 
 ### 通信协议
 与 [maibot_plugin_minecraft_adapter](https://github.com/OMSociety/maibot_plugin_minecraft_adapter) 对接（`PROTOCOL_VERSION = 2`），消息格式详见 [doc/protocol.md](doc/protocol.md)。
